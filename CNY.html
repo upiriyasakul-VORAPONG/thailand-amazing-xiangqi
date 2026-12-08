@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -55,8 +55,6 @@
 
 <button onclick="pauseMusic()">หยุดชั่วคราว ⏸️</button>
 
-<button onclick="resumeMusic()">เล่นต่อ ▶️</button>
-
 <button onclick="stopMusic()">ปิดเพลง 🔇</button>
 
 <audio id="music" src="CNY.mp3" loop></audio>
@@ -76,10 +74,6 @@
     music.pause();
   }
 
-  // เล่นต่อจากตำแหน่งเดิม
-  function resumeMusic() {
-    music.play();
-  }
 
   // ปิดเพลงและเริ่มใหม่
   function stopMusic() {

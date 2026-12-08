@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Calendar 2100</title>
+
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    background: #f8f1df;
+    font-family: Arial, sans-serif;
+  }
+
+  h2 { color: #8b1e1e; }
+
+  #calendar {
+    width: 100%;
+    max-width: 1000px;
+    margin: 15px auto;
+  }
+
+  #calendar ruffle-player {
+    width: 100%;
+    height: 700px;
+  }
+
+  button {
+    padding: 12px 24px;
+    margin: 6px;
+    font-size: 17px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #a32323;
+    color: white;
+  }
+
+  button:hover {
+    background: #751515;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Chinese Calendar 2100</h2>
+
+<button onclick="playMusic()">เปิดเพลง 🎵</button>
+
+<button onclick="pauseMusic()">หยุดชั่วคราว ⏸️</button>
+
+<button onclick="resumeMusic()">เล่นต่อ ▶️</button>
+
+<button onclick="stopMusic()">ปิดเพลง 🔇</button>
+
+<audio id="music" src="CNY.mp3" loop></audio>
+
+<div id="calendar"></div>
+
+<script>
+  const music = document.getElementById("music");
+
+  // เปิดเพลง
+  function playMusic() {
+    music.play();
+  }
+
+  // หยุดชั่วคราว
+  function pauseMusic() {
+    music.pause();
+  }
+
+  // เล่นต่อจากตำแหน่งเดิม
+  function resumeMusic() {
+    music.play();
+  }
+
+  // ปิดเพลงและเริ่มใหม่
+  function stopMusic() {
+    music.pause();
+    music.currentTime = 0;
+  }
+
+  // โหลดปฏิทิน
+  window.addEventListener("load", function () {
+    window.RufflePlayer = window.RufflePlayer || {};
+
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+
+    document.getElementById("calendar").appendChild(player);
+
+    player.load("CNY.swf");
+  });
+</script>
+
+</body>
+</html>
+```
