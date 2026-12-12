@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สวัสดีปีใหม่</title>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<style>
+body {
+  margin: 0;
+  padding: 15px;
+  text-align: center;
+  background: #f3f0e8;
+  font-family: Arial, sans-serif;
+}
+#player {
+  width: 100%;
+  max-width: 800px;
+  height: 600px;
+  margin: auto;
+}
+ruffle-player {
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+  <h2>✨ พรปีใหม่ ✨</h2>
+
+  <p>
+    สวัสดีวันปีใหม่พา ให้บรรดาเราท่านรื่นรมย์<br>
+    ฤกษ์ยามดีเปรมปรีดิ์ชื่นชม ต่างสุขสมนิยมยินดี<br>
+    ข้าวิงวอนขอพรจากฟ้า ให้บรรดาปวงท่านสุขศรี<br>
+    โปรดประทานพรโดยปรานี ให้ชาวไทยล้วนมีโชคชัย<br>
+    ให้บรรดาปวงท่านสุขสันต์ ทุกวันทุกคืนชื่นชมให้สมฤทัย<br>
+    ให้รุ่งเรืองในวันปีใหม่ ผองชาวไทยจงสวัสดี<br>
+    ตลอดปีจงมีสุขใจ ตลอดไปนับแต่บัดนี้<br>
+    ให้สิ้นทุกข์สุขเกษมเปรมปรีดิ์ สวัสดีวันปีใหม่เทอญ 🎆
+  </p>
+  <hr>
+
+  <p>
+    <small>
+      <strong>บทเพลงพระราชนิพนธ์ "พรปีใหม่"</strong><br>
+      ทำนอง: พระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร (รัชกาลที่ 9)<br>
+      คำร้อง: พระเจ้าวรวงศ์เธอ พระองค์เจ้าจักรพันธ์เพ็ญศิริ<br>
+      พระราชทานแก่ปวงชนชาวไทย เนื่องในวันขึ้นปีใหม่ พ.ศ. 2495
+    </small>
+  </p>
+  
+<div id="player"></div>
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.addEventListener("load", function() {
+  const ruffle = window.RufflePlayer.newest();
+  const player = ruffle.createPlayer();
+  document.getElementById("player").appendChild(player);
+  player.load("สวัสดีปีใหม่.swf");
+});
+</script>
+</body>
+</html>
