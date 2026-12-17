@@ -1,203 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Thailand Amazing Xiangqi</title>
 
+<!-- ตั้งค่า Ruffle ให้พร้อมเล่นอัตโนมัติ -->
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    "autoplay": "on",
+    "unmuteOverlay": "hidden"
+  };
+</script>
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 
 <style>
   body {
     margin: 0;
-    padding: 20px;
+    padding: 30px 15px;
     text-align: center;
-    background: #f8f1df;
-    font-family: Arial, sans-serif;
+    /* พื้นหลังไล่เฉดสีครีมอบอุ่นตัดขอบแดงมงคล */
+    background: linear-gradient(135deg, #fff8eb 0%, #f5e6cc 100%);
+    font-family: 'Sarabun', 'Prompt', Arial, sans-serif;
+    color: #3d1c0a;
   }
 
-  h2 { color: #8b1e1e; }
+  .main-wrapper {
+    max-width: 1050px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px 20px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(139, 30, 30, 0.12);
+    border-top: 8px solid #b81d1d;
+    border-bottom: 8px solid #d4af37;
+  }
+
+  /* หัวข้อตกแต่งด้วยเส้นทองและสีแดงเข้ม */
+  h2 {
+    color: #9e1b1b;
+    font-size: 26px;
+    margin: 35px auto 18px;
+    padding-bottom: 8px;
+    display: inline-block;
+    border-bottom: 3px solid #d4af37;
+    text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.3);
+  }
+
+  h2:first-of-type {
+    margin-top: 5px;
+  }
+
+  /* กรอบแสดงผล SWF */
+  .swf-box {
+    background: #2b1111;
+    padding: 10px;
+    border-radius: 12px;
+    border: 3px solid #d4af37;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    margin: 0 auto 20px;
+  }
+
+  #player {
+    width: 100%;
+    max-width: 640px;
+    height: 500px;
+  }
 
   #calendar {
     width: 100%;
     max-width: 1000px;
-    margin: 15px auto;
-  }
-
-  #calendar ruffle-player {
-    width: 100%;
     height: 700px;
   }
 
-  button {
-    padding: 12px 24px;
-    margin: 6px;
-    font-size: 17px;
-    border: 0;
+  ruffle-player {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* แถบปุ่มเรียงบรรทัดเดียว กว้างเท่ากัน */
+  .button-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    max-width: 720px;
+    margin: 0 auto 15px;
+    flex-wrap: wrap;
+  }
+
+  /* สไตล์ปุ่มสีทองไล่เฉดสุดหรู */
+  .gold-btn {
+    flex: 1;
+    min-width: 130px;
+    padding: 13px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #4a1c05;
+    background: linear-gradient(180deg, #ffe885 0%, #f5c342 50%, #d49b1a 100%);
+    border: 1px solid #b8820d;
     border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(184, 130, 13, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     cursor: pointer;
-    background: #a32323;
-    color: white;
+    transition: all 0.2s ease;
+    text-align: center;
+    box-sizing: border-box;
   }
 
-  button:hover {
-    background: #751515;
+  .gold-btn:hover {
+    background: linear-gradient(180deg, #fff0a8 0%, #ffd257 50%, #e0a822 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(184, 130, 13, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: #2e0f00;
+  }
+
+  .gold-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(184, 130, 13, 0.3);
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e6c875, transparent);
+    margin: 35px auto;
+    max-width: 85%;
   }
 </style>
 </head>
 
-
 <body>
 
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chinese Calendar 2100</title>
-<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
-<style>
-body {
-  margin: 0;
-  padding: 15px;
-  text-align: center;
-  background: #f3f0e8;
-  font-family: Arial, sans-serif;
-}
-#player {
-  width: 100%;
-  max-width: 640px;
-  height: 500px;
-  margin: auto;
-}
-ruffle-player {
-  width: 100%;
-  height: 100%;
-}
-</style>
-</head>
-<body>
-<h2>Thailand Amazing Xiangqi</h2>
-<div id="player"></div>
-<script>
-window.RufflePlayer = window.RufflePlayer || {};
-window.addEventListener("load", function() {
-  const ruffle = window.RufflePlayer.newest();
-  const player = ruffle.createPlayer();
-  document.getElementById("player").appendChild(player);
-  player.load("Thailand%20Amazing%20Xiangqi.swf");
-});
-</script>
-</body>
-</html>
+<div class="main-wrapper">
 
-<h2>HAPPY NEW YEAR</h2>
+  <!-- ส่วนที่ 1: Thailand Amazing Xiangqi -->
+  <h2>🏮 Thailand Amazing Xiangqi 🏮</h2>
+  <div id="player" class="swf-box"></div>
 
-<a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/versionpeemai.html" target="_blank">Happy New Year</a>
-<a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/Pratice%20Xiangqi.html" target="_blank">Time to love</a>
+  <div class="divider"></div>
 
-<h2>Chinese Calendar 2100</h2>
+  <!-- ส่วนที่ 2: HAPPY NEW YEAR (2 ปุ่มสีทอง) -->
+  <h2>✨ HAPPY NEW YEAR ✨</h2>
+  <div class="button-row" style="max-width: 500px;">
+    <a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/versionpeemai.html" target="_blank" class="gold-btn">Happy New Year</a>
+    <a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/Pratice%20Xiangqi.html" target="_blank" class="gold-btn">Time to love</a>
+  </div>
 
-<button onclick="playMusic()">เปิดเพลง 🎵</button>
+  <div class="divider"></div>
 
-<button onclick="pauseMusic()">หยุดชั่วคราว ⏸️</button>
+  <!-- ส่วนที่ 3: Chinese Calendar 2100 & ปุ่มควบคุมเพลงสีทอง -->
+  <h2>📅 Chinese Calendar 2100 📅</h2>
+  <div class="button-row">
+    <button class="gold-btn" onclick="playMusic()">เปิดเพลง 🎵</button>
+    <button class="gold-btn" onclick="pauseMusic()">หยุดชั่วคราว ⏸️</button>
+    <button class="gold-btn" onclick="resumeMusic()">เล่นต่อ ▶️</button>
+    <button class="gold-btn" onclick="stopMusic()">ปิดเพลง 🔇</button>
+  </div>
 
-<button onclick="resumeMusic()">เล่นต่อ ▶️</button>
+  <audio id="music" src="peemai 01.53.21 from swf.mp3" loop></audio>
 
-<button onclick="stopMusic()">ปิดเพลง 🔇</button>
+  <div id="calendar" class="swf-box"></div>
 
-<audio id="music" src="peemai 01.53.21 from swf.mp3" loop></audio>
+  <div class="divider"></div>
 
-<div id="calendar"></div>
+  <!-- ส่วนที่ 4: Play Xiangqi Online (4 ปุ่มสีทอง) -->
+  <h2>♟️ Play Xiangqi Online ♟️</h2>
+  <div class="button-row">
+    <a href="https://xiangqi.com" target="_blank" class="gold-btn">Play Xiangqi</a>
+    <a href="https://clubxiangqi.com" target="_blank" class="gold-btn">Club Xiangqi</a>
+    <a href="https://playok.com" target="_blank" class="gold-btn">PlayOK</a>
+    <a href="https://playxiangqi.com" target="_blank" class="gold-btn">Online Battle</a>
+  </div>
+
+</div>
 
 <script>
   const music = document.getElementById("music");
 
-  // เปิดเพลง
   function playMusic() {
     music.play();
   }
 
-  // หยุดชั่วคราว
   function pauseMusic() {
     music.pause();
   }
 
-  // เล่นต่อจากตำแหน่งเดิม
   function resumeMusic() {
     music.play();
   }
 
-  // ปิดเพลงและเริ่มใหม่
   function stopMusic() {
     music.pause();
     music.currentTime = 0;
   }
 
-  // โหลดปฏิทิน
+  // โหลดไฟล์ SWF ทั้ง 2 ตัวพร้อมกันเมื่อเปิดหน้าเว็บ
   window.addEventListener("load", function () {
-    window.RufflePlayer = window.RufflePlayer || {};
-
     const ruffle = window.RufflePlayer.newest();
+
     const player = ruffle.createPlayer();
+    document.getElementById("player").appendChild(player);
+    player.load("Thailand%20Amazing%20Xiangqi.swf");
 
-    document.getElementById("calendar").appendChild(player);
-
-    player.load("CNY.swf");
+    const calendarPlayer = ruffle.createPlayer();
+    document.getElementById("calendar").appendChild(calendarPlayer);
+    calendarPlayer.load("CNY.swf");
   });
 </script>
 
 </body>
 </html>
-
-
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play Xiangqi Online</title>
-<style>
-body {
-  background: #f3f0e8;
-  font-family: Arial;
-  text-align: center;
-  padding: 30px;
-}
-a {
-  display: block;
-  background: #8b4513;
-  color: white;
-  padding: 18px;
-  margin: 18px auto;
-  max-width: 350px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 20px;
-}
-</style>
-</head>
-<body>
-<h2>Play Xiangqi Online</h2>
-
-<a href="https://play.xiangqi.com/watch/" target="_blank">Play Xiangqi</a>
-
-<a href="https://www.clubxiangqi.com/" target="_blank">Club Xiangqi</a>
-
-<a href="https://www.playok.com/en/xiangqi/" target="_blank">PlayOK</a>
-
-<a href="https://playxiangqi.com/online-battle/" target="_blank">Online Battle</a>
-
-
-    <!-- โหลด Ruffle Emulator เพื่อให้เบราว์เซอร์สมัยใหม่เล่นไฟล์ .swf ได้ -->
-
-<!a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/versionhappy.html" target="_blank">   <!-- โหลด Ruffle Emulator เพื่อให้เบราว์เซอร์สมัยใหม่เล่นไฟล์ .swf ได้ --></a>
-
-<!a href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/Pratice%20Xiangqi.html" target="_blank">   <!-- โหลด Ruffle Emulator เพื่อให้เบราว์เซอร์สมัยใหม่เล่นไฟล์ .swf ได้ --></a>
-
-</script>
-</body>
-</html>
-
