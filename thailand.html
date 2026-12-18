@@ -233,6 +233,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThaiTraditional</title>
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 <style>
 body {
@@ -244,8 +245,8 @@ body {
 }
 #player {
   width: 100%;
-  max-width: 640px;
-  height: 500px;
+  max-width: 800px;
+  height: 600px;
   margin: auto;
 }
 ruffle-player {
@@ -262,9 +263,8 @@ window.addEventListener("load", function() {
   const ruffle = window.RufflePlayer.newest();
   const player = ruffle.createPlayer();
   document.getElementById("player").appendChild(player);
-  player.load("Pratice%20Xiangqi.swf");
+  player.load("ThaiTraditional.swf");
 });
 </script>
 </body>
 </html>
-
