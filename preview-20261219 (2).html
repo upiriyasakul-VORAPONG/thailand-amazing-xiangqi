@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ธงไตรรงค์ และการเคารพธงชาติไทย</title>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<style>
+  body {
+    margin: 0;
+    padding: 20px 15px 40px;
+    text-align: center;
+    background: #f3f0e8;
+    font-family: 'Sarabun', Arial, sans-serif;
+    color: #333;
+  }
+  .container {
+    max-width: 860px;
+    margin: auto;
+  }
+  h1 {
+    color: #1a2a6c;
+    margin-bottom: 10px;
+    font-size: 28px;
+  }
+  .flag-description {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 0 auto 20px;
+    max-width: 680px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .flag-description p {
+    margin: 6px 0;
+  }
+  .color-red { color: #a51931; font-weight: bold; }
+  .color-white { color: #666666; font-weight: bold; }
+  .color-blue { color: #2d2a4a; font-weight: bold; }
+
+  #player {
+    width: 100%;
+    max-width: 640px;
+    height: 480px;
+    margin: 0 auto 20px;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  ruffle-player {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ปุ่ม Time to love */
+  .btn-love {
+    display: inline-block;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #ffffff;
+    padding: 14px 36px;
+    margin: 5px auto 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(192, 57, 43, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-love:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.4);
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid #d8d2c5;
+    margin: 10px auto 25px;
+    max-width: 720px;
+  }
+
+  /* ส่วนของ Play Xiangqi Online 4 ปุ่มแถวเดียวกัน */
+  .xiangqi-section h2 {
+    color: #5c2d0c;
+    margin-bottom: 18px;
+    font-size: 24px;
+  }
+  .button-row {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .button-row a {
+    flex: 1 1 0;
+    min-width: 160px;
+    max-width: 200px;
+    background: #8b4513;
+    color: #ffffff;
+    padding: 15px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .button-row a:hover {
+    background: #a0522d;
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ส่วนหัวข้อและรายละเอียดธงไตรรงค์ -->
+  <h1>ธงไตรรงค์ และการเคารพธงชาติไทย</h1>
+  <div class="flag-description">
+    <p>
+      <strong>ธงไตรรงค์</strong> เป็นสัญลักษณ์แห่งความเป็นไทย ประกอบด้วย 3 สี 5 แถบ อันมีความหมายอันทรงคุณค่า ได้แก่
+      <span class="color-red">สีแดง</span> หมายถึง ชาติ และความเสียสละของบรรพบุรุษ
+      <span class="color-white">สีขาว</span> หมายถึง ศาสนา และความบริสุทธิ์แห่งจิตใจ
+      และ <span class="color-blue">สีน้ำเงิน</span> หมายถึง พระมหากษัตริย์ ผู้ทรงเป็นศูนย์รวมจิตใจของปวงชนชาวไทย
+    </p>
+    <p>
+      <strong>การเคารพธงชาติ</strong> ในเวลา 08.00 น. และ 18.00 น. ของทุกวัน เป็นการแสดงออกถึงความภาคภูมิใจ ความสามัคคี และความกตัญญูต่อแผ่นดินเกิด โดยเมื่อได้ยินเสียงเพลงชาติ ควรยืนตรงด้วยอาการสำรวมเพื่อร่วมแสดงความเคารพอย่างพร้อมเพรียงกัน
+    </p>
+  </div>
+
+  <!-- ตัวเล่นไฟล์ SWF ธงชาติ -->
+  <div id="player"></div>
+
+  <!-- ปุ่ม Time to love ด้านล่าง SWF -->
+  <div>
+    <a class="btn-love" href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/Pratice%20Xiangqi.html" target="_blank">✨ Time to love ✨</a>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ส่วน Play Xiangqi Online 4 รายการ แถวเดียวกัน -->
+  <div class="xiangqi-section">
+    <h2>Play Xiangqi Online</h2>
+    <div class="button-row">
+      <a href="https://play.xiangqi.com/watch/" target="_blank">Play Xiangqi</a>
+      <a href="https://www.clubxiangqi.com/" target="_blank">Club Xiangqi</a>
+      <a href="https://www.playok.com/en/xiangqi/" target="_blank">PlayOK</a>
+      <a href="https://playxiangqi.com/online-battle/" target="_blank">Online Battle</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.addEventListener("load", function() {
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+    document.getElementById("player").appendChild(player);
+    player.load("ThaiTraditional.swf");
+  });
+</script>
+
+</body>
+</html>
