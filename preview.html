@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ธงไตรรงค์ และการเคารพธงชาติไทย</title>
-<script src="https://unpkg.com"></script>
-<link href="https://googleapis.com" rel="stylesheet">
+
+<!-- โหลด Ruffle สำหรับเล่นไฟล์ SWF -->
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
 <style>
   body {
     margin: 0;
@@ -17,7 +19,6 @@
     min-height: 100vh;
   }
 
-  /* การ์ดหลักตรงกลาง */
   .main-card {
     max-width: 780px;
     margin: 0 auto;
@@ -31,7 +32,6 @@
     padding: 28px 24px 36px;
   }
 
-  /* สไตล์หัวข้อแต่ละส่วน */
   .section-title {
     color: #9e1b1b;
     font-size: 22px;
@@ -43,7 +43,6 @@
     gap: 8px;
   }
 
-  /* กล่องรายละเอียดธงไตรรงค์ */
   .flag-card {
     background: linear-gradient(180deg, #fffdf8 0%, #fbf6ea 100%);
     border: 1px solid #e6d6b3;
@@ -67,6 +66,7 @@
     flex-direction: column;
     box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
+
   .flag-bar div:nth-child(1) { flex: 1; background: #a51931; }
   .flag-bar div:nth-child(2) { flex: 1; background: #ffffff; }
   .flag-bar div:nth-child(3) { flex: 2; background: #2d2a4a; }
@@ -90,6 +90,7 @@
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     flex: 1 1 165px;
   }
+
   .dot {
     display: inline-block;
     width: 10px;
@@ -98,6 +99,7 @@
     margin-right: 6px;
     vertical-align: middle;
   }
+
   .dot-red { background: #a51931; }
   .dot-white { background: #f8f9fa; border: 1px solid #999; }
   .dot-blue { background: #2d2a4a; }
@@ -124,12 +126,13 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     overflow: hidden;
   }
+
   ruffle-player {
+    display: block;
     width: 100%;
     height: 100%;
   }
 
-  /* สไตล์ปุ่มสีทองไล่เฉด */
   .gold-btn {
     display: inline-flex;
     align-items: center;
@@ -146,11 +149,13 @@
     transition: all 0.18s ease;
     cursor: pointer;
   }
+
   .gold-btn:hover {
     background: linear-gradient(180deg, #ffedab 0%, #f8cf5c 50%, #e8b028 100%);
     transform: translateY(-1px);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 8px rgba(184, 130, 20, 0.25);
   }
+
   .gold-btn:active {
     transform: translateY(0);
   }
@@ -158,13 +163,13 @@
   .love-btn-container {
     margin: 8px 0 28px;
   }
+
   .gold-btn.btn-love {
     min-width: 210px;
     padding: 11px 28px;
     font-size: 16.5px;
   }
 
-  /* เส้นคั่นบางๆ ระหว่างส่วน */
   .section-divider {
     border: none;
     border-top: 1px solid #efe6d2;
@@ -172,7 +177,6 @@
     max-width: 640px;
   }
 
-  /* แถวปุ่ม Play Xiangqi Online 4 ปุ่มเรียงแถวเดียวกัน */
   .button-row {
     display: flex;
     justify-content: center;
@@ -182,81 +186,131 @@
     max-width: 640px;
     margin: 0 auto;
   }
+
   .button-row .gold-btn {
     flex: 1 1 130px;
     max-width: 150px;
     padding: 10px 10px;
     font-size: 15px;
   }
+
+  @media (max-width: 600px) {
+    .main-card {
+      padding: 20px 12px 28px;
+    }
+
+    #player-wrapper {
+      height: 300px;
+    }
+
+    .section-title {
+      font-size: 19px;
+    }
+  }
 </style>
 </head>
+
 <body>
 
 <div class="main-card">
-  <!-- หัวข้อหลัก -->
-  <h1 class="section-title">🇹🇭 ธงไตรรงค์ และการเคารพธงชาติไทย 🇹🇭</h1>
 
-  <!-- กล่องเนื้อหาเกี่ยวกับธงชาติ -->
+  <h1 class="section-title">
+    🇹🇭 ธงไตรรงค์ และการเคารพธงชาติไทย 🇹🇭
+  </h1>
+
   <div class="flag-card">
+
     <div class="flag-bar" title="ธงไตรรงค์">
       <div></div><div></div><div></div><div></div><div></div>
     </div>
+
     <div style="font-size: 16px; font-weight: 600; color: #2b1d0e;">
       “ธงไตรรงค์” สัญลักษณ์อันทรงเกียรติแห่งความเป็นเอกราชของชาติไทย
     </div>
 
     <div class="flag-meaning-grid">
+
       <div class="meaning-badge">
         <span class="dot dot-red"></span><strong>สีแดง</strong><br>
         หมายถึง ชาติ และความเสียสละ
       </div>
+
       <div class="meaning-badge">
         <span class="dot dot-white"></span><strong>สีขาว</strong><br>
         หมายถึง ศาสนา และความบริสุทธิ์
       </div>
+
       <div class="meaning-badge">
         <span class="dot dot-blue"></span><strong>สีน้ำเงิน</strong><br>
         หมายถึง พระมหากษัตริย์ผู้ทรงเป็นศูนย์รวมใจ
       </div>
+
     </div>
 
     <p class="flag-etiquette">
-      <strong>การเคารพธงชาติ</strong> ในเวลา <strong>08.00 น.</strong> และ <strong>18.00 น.</strong> ของทุกวัน
+      <strong>การเคารพธงชาติ</strong> ในเวลา
+      <strong>08.00 น.</strong> และ <strong>18.00 น.</strong> ของทุกวัน
       คือช่วงเวลาแห่งความภาคภูมิใจและความสามัคคีของคนไทยทุกคน
-      เมื่อได้ยินเสียงเพลงชาติ ควรหยุดยืนตรงด้วยอาการสำรวม เพื่อแสดงความเคารพและรำลึกถึงพระมหากรุณาธิคุณของบรรพบุรุษไทย
+      เมื่อได้ยินเสียงเพลงชาติ ควรหยุดยืนตรงด้วยอาการสำรวม
+      เพื่อแสดงความเคารพและรำลึกถึงพระมหากรุณาธิคุณของบรรพบุรุษไทย
     </p>
+
   </div>
 
-  <!-- ตัวเล่นไฟล์ SWF กรอบดำขอบทอง -->
+  <!-- ตัวเล่นไฟล์ SWF -->
   <div id="player-wrapper"></div>
 
-  <!-- ปุ่ม Time to love ด้านล่าง SWF (ลิงก์เดิม) -->
+  <!-- ปุ่ม Time to love -->
   <div class="love-btn-container">
-    <a class="gold-btn btn-love" href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/timetolove.html" target="_blank">✨ Time to love ✨</a>
+    <a class="gold-btn btn-love"
+       href="https://upiriyasakul-vorapong.github.io/thailand-amazing-xiangqi/timetolove.html"
+       target="_blank" rel="noopener">
+      ✨ Time to love ✨
+    </a>
   </div>
 
   <hr class="section-divider">
 
-  <!-- ส่วน Play Xiangqi Online 4 ปุ่มแถวเดียวกัน (ลิงก์เดิมทั้งหมด) -->
+  <!-- Play Xiangqi Online -->
   <div>
     <h2 class="section-title">♟️ Play Xiangqi Online ♟️</h2>
+
     <div class="button-row">
-      <a class="gold-btn" href="https://play.xiangqi.com/watch/" target="_blank">Play Xiangqi</a>
-      <a class="gold-btn" href="https://clubxiangqi.com" target="_blank">Club Xiangqi</a>
-      <a class="gold-btn" href="https://www.playok.com/en/xiangqi/" target="_blank">PlayOK</a>
-      <a class="gold-btn" href="https://playxiangqi.com" target="_blank">Online Battle</a>
+      <a class="gold-btn" href="https://play.xiangqi.com/watch/" target="_blank" rel="noopener">Play Xiangqi</a>
+      <a class="gold-btn" href="https://clubxiangqi.com" target="_blank" rel="noopener">Club Xiangqi</a>
+      <a class="gold-btn" href="https://www.playok.com/en/xiangqi/" target="_blank" rel="noopener">PlayOK</a>
+      <a class="gold-btn" href="https://playxiangqi.com" target="_blank" rel="noopener">Online Battle</a>
     </div>
   </div>
+
 </div>
 
+<!-- เรียกใช้งาน Ruffle -->
 <script>
-  window.RufflePlayer = window.RufflePlayer || {};
-  window.addEventListener("load", function() {
+window.addEventListener("load", async function() {
+  const wrapper = document.getElementById("player-wrapper");
+
+  try {
+    if (!window.RufflePlayer || typeof window.RufflePlayer.newest !== "function") {
+      throw new Error("ไม่พบ Ruffle Player กรุณาตรวจสอบการโหลด Ruffle");
+    }
+
     const ruffle = window.RufflePlayer.newest();
     const player = ruffle.createPlayer();
-    document.getElementById("player-wrapper").appendChild(player);
-    player.load("ThaiTraditional.swf");
-  });
+
+    player.style.width = "100%";
+    player.style.height = "100%";
+
+    wrapper.appendChild(player);
+
+    await player.load("ThaiTraditional.swf");
+
+  } catch (error) {
+    console.error("Ruffle loading error:", error);
+    wrapper.innerHTML =
+      '<div style="color:white;padding:20px;font-family:Arial;">ไม่สามารถโหลดไฟล์ SWF ได้ กรุณาตรวจสอบการเชื่อมต่อและไฟล์ ThaiTraditional.swf</div>';
+  }
+});
 </script>
 
 </body>
