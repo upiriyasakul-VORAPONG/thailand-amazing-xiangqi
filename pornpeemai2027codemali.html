@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pornpeemai2027</title>
+<script src="ruffle.js"></script>
+<style>
+body {
+  margin: 0;
+  padding: 15px;
+  text-align: center;
+  background: #f3f0e8;
+  font-family: Arial, sans-serif;
+}
+#player {
+  width: 100%;
+  max-width: 800px;
+  height: 600px;
+  margin: auto;
+}
+ruffle-player {
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+<h2>เพลงพระราชนิพนธ์ พรปีใหม่</h2>
+<div id="player"></div>
+<script>
+window.RufflePlayer = window.RufflePlayer || {};
+window.addEventListener("load", function() {
+  const ruffle = window.RufflePlayer.newest();
+  const player = ruffle.createPlayer();
+  document.getElementById("player").appendChild(player);
+  player.load("pornpeemai2027.swf");
+});
+</script>
+
+<!-- เริ่มต้นเอฟเฟกต์โปรยดอกมะลิซ้อน -->
+<style>
+  .jasmine-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .jasmine-flower {
+    position: absolute;
+    top: -10%;
+    user-select: none;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+    animation: jasmineFall linear infinite;
+  }
+
+  @keyframes jasmineFall {
+    0% {
+      transform: translateY(-10vh) rotate(0deg) translateX(0px);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(50vh) rotate(180deg) translateX(25px);
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg) translateX(-25px);
+      opacity: 0.35;
+    }
+  }
+</style>
+
+<div class="jasmine-container" id="jasmine-box"></div>
+
+<script>
+  (function() {
+    const container = document.getElementById('jasmine-box');
+    const flowerCount = 24; // จำนวนดอกมะลิ
+
+    // รูปดอกมะลิซ้อน (กลีบมนซ้อน 2 ชั้น สีขาวนวล)
+    const jasmineSVG = `
+      <svg viewBox="0 0 64 64" width="100%" height="100%">
+        <g transform="translate(32,32)">
+          <!-- กลีบชั้นนอก 6 กลีบ -->
+          <g fill="#ffffff" stroke="#dce3d0" stroke-width="1">
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z"/>
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z" transform="rotate(60)"/>
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z" transform="rotate(120)"/>
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z" transform="rotate(180)"/>
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z" transform="rotate(240)"/>
+            <path d="M0,0 C-10,-8 -12,-24 0,-28 C12,-24 10,-8 0,0 Z" transform="rotate(300)"/>
+          </g>
+          <!-- กลีบชั้นใน 5 กลีบ ซ้อนสับหว่าง -->
+          <g fill="#fdfef9" stroke="#cfd9be" stroke-width="1" transform="rotate(30)">
+            <path d="M0,0 C-7,-6 -8,-17 0,-20 C8,-17 7,-6 0,0 Z"/>
+            <path d="M0,0 C-7,-6 -8,-17 0,-20 C8,-17 7,-6 0,0 Z" transform="rotate(72)"/>
+            <path d="M0,0 C-7,-6 -8,-17 0,-20 C8,-17 7,-6 0,0 Z" transform="rotate(144)"/>
+            <path d="M0,0 C-7,-6 -8,-17 0,-20 C8,-17 7,-6 0,0 Z" transform="rotate(216)"/>
+            <path d="M0,0 C-7,-6 -8,-17 0,-20 C8,-17 7,-6 0,0 Z" transform="rotate(288)"/>
+          </g>
+          <!-- ใจกลางดอกสีเขียวอ่อนนวลแบบมะลิ -->
+          <circle cx="0" cy="0" r="3.5" fill="#e9f0c9"/>
+          <circle cx="0" cy="0" r="1.5" fill="#d4e09b"/>
+        </g>
+      </svg>`;
+
+    for (let i = 0; i < flowerCount; i++) {
+      const flower = document.createElement('div');
+      flower.className = 'jasmine-flower';
+      flower.innerHTML = jasmineSVG;
+
+      const size = Math.random() * 16 + 22; // ขนาด 22px - 38px
+      flower.style.width = size + 'px';
+      flower.style.height = size + 'px';
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      flower.style.animationDelay = (Math.random() * 8) + 's';
+
+      container.appendChild(flower);
+    }
+  })();
+</script>
+<!-- สิ้นสุดเอฟเฟกต์โปรยดอกมะลิซ้อน -->
+
+</body>
+</html>
